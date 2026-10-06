@@ -1,41 +1,35 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+/Server/Core/obj
+/Server/DALPostgresSQL/obj
+/Server/.idea
+/Server/Applications/obj
+/Server/DALRedis/obj
+/Server/Hash/obj
+/Server/Server/obj
+/Server/Test/bin
+/Server/Test/obj
+/Server/TG/obj
+Server/Server/appsettings.json
+Server/Server/appsettings.Development.json
+.env
+/Client/.vscode
+default
+docker-compose.yml
+/Server/Applications/bin
+/Server/Core/bin
+/Server/DALPostgresSQL/bin
+/Server/DALRedis/bin
+/Server/DALS3/bin
+/Server/DALS3/obj
+/Server/Hash/bin
+/Server/obj
+Server/server.crt
+*.key
+*.pfx
+/Server/Server/bin
+/Server/TG/bin
+/timer/.vscode
+timer/nginx.conf
+Client/nginx.conf
+Server/launchSettings.json
+/timer

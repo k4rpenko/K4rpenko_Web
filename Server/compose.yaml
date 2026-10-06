@@ -1,0 +1,61 @@
+﻿services:
+  server:
+    image: server
+    build:
+      context: .
+      dockerfile: Server/Dockerfile
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTPS_PORTS: "8081"
+
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/server.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: "${HTTPS_CERT_PASSWORD:?Set HTTPS_CERT_PASSWORD in .env}"
+
+      S3__ServiceUrl: "http://rustfs:9000"
+      S3__PublicUrl: "https://dev.k4rpenko.com/media"
+      S3__AccessKey: "admin"
+      S3__SecretKey: "${RUSTFS_SECRET_KEY}"
+      S3__BucketName: "k4rpenko"
+
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+
+    volumes:
+      - "./server.pfx:/https/server.pfx:ro"
+
+    group_add:
+      - "1000"
+
+    networks:
+      - work
+
+  Tg:
+    image: tg_bot
+    build:
+      context: .
+      dockerfile: TG/Dockerfile
+
+    environment:
+      DOTNET_ENVIRONMENT: Development
+
+      TG__Key: "${TG_BOT_TOKEN}"
+      TG__WhiteKey: "${TG_USER_ID}"
+
+      Npgsql__ConnectionString: "${TG_DB_CONNECTION}"
+
+      S3__ServiceUrl: "http://rustfs:9000"
+      S3__PublicUrl: "https://dev.k4rpenko.com/media"
+      S3__AccessKey: "admin"
+      S3__SecretKey: "${RUSTFS_SECRET_KEY}"
+      S3__BucketName: "k4rpenko"
+
+    networks:
+      - work
+
+networks:
+  work:
+    external: true
+    name: work

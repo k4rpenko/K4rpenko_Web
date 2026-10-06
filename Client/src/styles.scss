@@ -1,0 +1,52 @@
+:root {
+  /* Base */
+  --color-background: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #111111;
+  --color-text-secondary: #6E7480;
+
+  /* Cloud / Sky */
+  --color-sky: #DCEEFF;
+  --color-sky-light: #EFF7FF;
+  --color-blue: #5BA7E8;
+  --color-blue-dark: #3478B9;
+
+  /* Cloud */
+  --color-cloud: #FFFFFF;
+  --color-cloud-gray: #E8EDF3;
+
+  /* Accent */
+  --color-accent: #7C8CFF;
+  --color-accent-light: #EEF0FF;
+
+  /* Borders */
+  --color-border: #E5E9EF;
+
+  /* Effects */
+  --shadow-soft: 0 10px 40px rgba(40, 70, 100, 0.08);
+}
+
+html {
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  padding: 10px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
