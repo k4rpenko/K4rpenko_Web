@@ -13,31 +13,15 @@
 ![Telegram Bot](https://img.shields.io/badge/Telegram-Bot%20CMS-26A5E4?logo=telegram&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
-Full-stack personal portfolio and project showcase platform powering [**k4rpenko.com**](https://k4rpenko.com). Built with an **ASP.NET Core 10** Clean Architecture backend, an **Angular 22** frontend, **S3/RustFS** media storage, and a dedicated **Telegram Bot** worker for managing posts and projects on the go.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    User["Visitor / Admin"] --> Client["Angular 22 Client"]
-    Client -->|HTTPS /api/*| API["ASP.NET Core 10 API<br/>Server :8080 / :8081"]
-    Owner["Owner via Telegram"] --> Bot["Telegram Bot Service<br/>Server/TG"]
-
-    API --> PG[("PostgreSQL<br/>DALPostgresSQL")]
-    API --> Redis[("Redis<br/>DALRedis")]
-    API --> S3[("S3 / RustFS<br/>DALS3")]
-
-    Bot --> PG
-    Bot --> S3
-```
+Full-stack personal portfolio and project showcase platform powering [**k4rpenko.com**](https://k4rpenko.com), built with an **ASP.NET Core 10** Clean Architecture backend, an **Angular 22** frontend, **S3/RustFS** media storage, and a dedicated **Telegram Bot** worker for managing posts and projects on the go
 
 ## Key Features
 
-- **Portfolio & Blog Showcase** — serves curated projects (with detailed project views) and posts via the REST API.
-- **Telegram Bot CMS (`Server/TG`)** — dedicated containerized .NET worker authenticated via owner allowlist (`TG__WhiteKey`) to publish and manage content and media directly from Telegram.
-- **Clean Architecture Backend** — modular separation across domain models (`Core`), business logic (`Applications`), hashing (`Hash`), data access layers (`DALPostgresSQL`, `DALRedis`, `DALS3`), and tests (`Test`).
-- **S3-Compatible Media Pipeline** — stores and serves uploaded assets through RustFS/S3 (`DALS3`).
-- **Containerized Deployment** — multi-service Docker Compose stack (`Server/compose.yaml`) with HTTPS Kestrel certificate mounting.
+- **Portfolio & Blog Showcase** — serves curated projects (with detailed project views) and posts via the REST API
+- **Telegram Bot CMS (`Server/TG`)** — dedicated containerized .NET worker authenticated via owner allowlist (`TG__WhiteKey`) to publish and manage content and media directly from Telegram
+- **Clean Architecture Backend** — modular separation across domain models (`Core`), business logic (`Applications`), hashing (`Hash`), data access layers (`DALPostgresSQL`, `DALRedis`, `DALS3`), and tests (`Test`)
+- **S3-Compatible Media Pipeline** — stores and serves uploaded assets through RustFS/S3 (`DALS3`)
+- **Containerized Deployment** — multi-service Docker Compose stack (`Server/compose.yaml`) with HTTPS Kestrel certificate mounting
 
 ## Project Structure
 
